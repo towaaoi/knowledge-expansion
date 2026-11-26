@@ -1,4 +1,4 @@
-# Knowledge Repository Template
+# Knowledge-Expansion
 
 AIと人間が協力して調査資料を収集・検証・構造化・要約し、GitHubで履歴管理するための汎用テンプレートです。
 
