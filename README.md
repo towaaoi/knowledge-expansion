@@ -2,8 +2,6 @@
 
 AIと人間が協力して調査資料を収集・検証・構造化・要約し、GitHubで履歴管理するための汎用テンプレートです。
 
-> 現在は初期構築中です。進捗・受け入れ条件は [Issue #1](https://github.com/e-uplink/knowledge-repository-template/issues/1) を参照してください。
-
 ## 基本理念：知識の保存と提供の分離
 
 **調査は整合性のために構造化し、サマリーは理解のために再構成する。**
@@ -47,9 +45,7 @@ GitHub Secrets、ログインパスワード、Cookie、認証トークン、非
 
 完成後、リポジトリの **Settings → General → Template repository** を有効化し、**Use this template** から新しいリポジトリを作成します。現在は構築中につき、設定の有効化は未確認です。
 
-## 参照実装
-
-[e-uplink/competitors](https://github.com/e-uplink/competitors) — 競合調査で実際に運用した構成。固有の競合データや判定ルールは本テンプレートには含めません。
+## GitHub Actions
 
 GitHub Actionsの運用詳細は [.github/ACTIONS.md](.github/ACTIONS.md) を参照してください。
 
