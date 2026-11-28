@@ -2,6 +2,82 @@
 
 AIと人間が協力して調査資料を収集・検証・構造化・要約し、GitHubで履歴管理するための汎用テンプレートです。
 
+## はじめ方：自分専用の情報基盤を作る
+
+GitHubは情報を保存する場所、ChatGPTは情報を調べ、整理し、活用するための対話相手です。ブラウザだけでも始められます。ローカルで作業したい場合は Git を使います。
+
+### 1. GitHubに自分のリポジトリを作成する
+
+1. [GitHub](https://github.com/) にアカウントを作成し、ログインします。
+2. [Knowledge Expansion](https://github.com/towaaoi/knowledge-expansion) を開きます。
+3. **Use this template → Create a new repository** を選択します（テンプレートとして公開された後に利用できます）。
+4. 好きな名前（例：`my-knowledge`）を入力し、**Private** を選んで作成します。
+
+個人の生活や仕事の情報を保存する場合は、原則として非公開にしてください。パスワードなどの機密情報はPrivateでも保存しないでください。
+
+### 2. ChatGPTとGitHubを連携する
+
+1. [ChatGPT](https://chatgpt.com/) にログインします。
+2. 設定 → プラグイン（画面によってはアプリ・コネクタ）を開き、GitHubを選択します。
+3. 接続を開始し、GitHub側でアプリのインストール・認可を行います。
+4. アクセスを許可するリポジトリとして、手順1で作成した自分のリポジトリを選びます。必要なリポジトリだけに許可を与えてください。
+5. ChatGPTの会話で、自分のリポジトリのURLを指定して、次のように依頼します。
+
+```text
+https://github.com/YOUR-USERNAME/my-knowledge
+このリポジトリのREADME.mdとAGENTS.mdを読み、
+情報の保存方法と運用ルールを説明してください。
+```
+
+`YOUR-USERNAME` と `my-knowledge` は実際のユーザー名・リポジトリ名に置き換えます。
+
+アクセスできない場合は、GitHub側の [インストール済みアプリ設定](https://github.com/settings/installations) で対象リポジトリが許可されているか確認します。
+
+- 公式ガイド：[GitHubをChatGPTに接続](https://help.openai.com/ja-jp/articles/11145903-connecting-github-to-chatgpt)
+- 利用できる機能はプラン、接続方法、権限によって異なります。読み取り専用の場合は、ChatGPTに作成してもらったMarkdownなどをGitHubのブラウザ画面から保存するか、Codexなどの書き込み可能な環境を使って反映してください。
+
+### 3. 最初の調査を依頼する
+
+例えば、自分に合う働き方について調べる場合は、次のように依頼します。
+
+```text
+自分のリポジトリのREADME.mdとAGENTS.mdに従ってください。
+テーマ：自分に合う働き方
+目的：通勤や在宅勤務の条件を踏まえて、検討できる選択肢を増やす。
+まず、調査範囲と必要な条件を一緒に整理してください。
+調査結果は出典・確認日・未確認事項とともにresearch/にまとめ、
+必要に応じてdata/に構造化し、summaries/に人が読みやすい要約を作ってください。
+変更案を確認できるようにしてください。
+```
+
+書き込み可能な環境では、変更をブランチに保存してプルリクエストを作り、内容を確認してから取り込みます。読み取り専用の場合は、生成されたファイルを自分で保存します。
+
+次回の調査では、同じリポジトリを指定して既存の情報を読ませ、新しい情報を追加・比較します。会話を変えても、保存済みの情報を再利用できます。
+
+### 4. ローカル環境でも利用する（任意）
+
+Gitをインストール済みの場合は、自分のリポジトリをPCに複製（clone）できます。Privateリポジトリでは認証が必要です。GitHub CLIを使う場合は、`gh auth login` で認証してから実行します。
+
+```bash
+git clone https://github.com/YOUR-USERNAME/my-knowledge.git
+cd my-knowledge
+```
+
+ここで指定するURLはテンプレート元ではなく、手順1で作成した自分のリポジトリのURLです。HTTPS認証をGitHub CLIに任せる場合は `gh auth setup-git` を実行してください。SSHを設定済みの場合は、GitHubの **Code → SSH** のURLも使えます。
+
+VS Codeなどでファイルを閲覧・編集したり、CodexなどのAI開発環境で作業したりできます。
+
+GitHub側で更新した内容は、作業ツリーに未保存の変更がないことを確認してから取得します。
+
+```bash
+git pull --ff-only
+```
+
+ローカルで変更する場合も、作業ブランチを作り、差分を確認した上でプルリクエストを経由して反映することを推奨します。
+
+公式ガイド：[テンプレートからリポジトリを作成](https://docs.github.com/ja/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) ／ [リポジトリのクローン](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
+
+
 ## 基本理念：知識の保存と提供の分離
 
 **調査は整合性のために構造化し、サマリーは理解のために再構成する。**
