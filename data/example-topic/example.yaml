@@ -1,0 +1,11 @@
+# Fictional example only. Do not treat these values as facts.
+id: sample-item
+title: 架空施設の設備情報（サンプル）
+checked_at: "2026-11-16T10:00:00+09:00"
+evidence_status: unresolved
+source:
+  url: https://example.com/
+  published_at: null
+  retrieved_at: "2026-11-16T10:00:00+09:00"
+value: null
+notes: "これは記載方法を示すダミーデータ。情報未確認。"

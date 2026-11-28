@@ -1,0 +1,39 @@
+name: Scheduled research (opt-in)
+on:
+  schedule:
+    # GitHub Actions schedule uses UTC and may be delayed.
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-research
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    # Template copies remain inert until explicitly enabled in repository variables.
+    if: ${{ vars.ENABLE_SCHEDULED_RESEARCH == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check collection implementation
+        run: |
+          if [ ! -f scripts/collect.py ]; then
+            echo "::error::scripts/collect.py is not defined. Implement collection before enabling the schedule."
+            exit 1
+          fi
+      - name: Run collection
+        run: python scripts/collect.py
+      - name: Validate collected data
+        run: |
+          python -m pip install 'PyYAML>=6.0,<7.0'
+          python scripts/validate.py
+      # Data persistence is intentionally not configured in this generic template.
+      # Choose a reviewed PR/commit strategy and explicit write permissions in each derived repository.
